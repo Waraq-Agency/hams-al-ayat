@@ -20,6 +20,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { GameShare } from "@/components/game-share";
+import { AuthorCard } from "@/components/author-card";
 import { canConfirmAnswer, isAnswerKey, type AnswerKey } from "@/lib/game-attempt";
 import { GameCover } from "@/components/game-cover";
 import { GameTypographyControl } from "@/components/game-typography-control";
@@ -630,6 +631,8 @@ function Index() {
             </div>
           </section>
         )}
+
+        {(finished || closed) && <AuthorCard />}
 
         <div className="mt-10 border-t border-ink/10 pt-6">
           <GameShare />
