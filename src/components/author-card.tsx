@@ -1,12 +1,20 @@
-import { BookOpen, ExternalLink, Music2 } from "lucide-react";
+import { BookOpen, Camera, ExternalLink, Music2 } from "lucide-react";
 
 const AUTHOR = {
   name: "خالد السبيعي",
   novels: ["همس الآيات", "قيد التحقيق"],
-  tiktok: "khalidalsubaie_",
+  links: [
+    {
+      label: "تيك توك",
+      handle: "khalidalsubaie_",
+      href: "https://www.tiktok.com/@khalidalsubaie_",
+      Icon: Music2,
+    },
+    { label: "إنستغرام", handle: "x21so", href: "https://www.instagram.com/x21so/", Icon: Camera },
+  ],
 };
 
-/** End-of-game card introducing the author and his novels, with a link to follow him. */
+/** End-of-game card introducing the author and his novels, with links to follow him. */
 export function AuthorCard() {
   return (
     <aside
@@ -28,19 +36,25 @@ export function AuthorCard() {
           </li>
         ))}
       </ul>
-      <a
-        href={`https://www.tiktok.com/@${AUTHOR.tiktok}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-5 inline-flex h-11 items-center gap-2 rounded-lg bg-ink px-5 text-sm font-bold text-paper transition hover:bg-ink/90"
-      >
-        <Music2 className="size-4" />
-        تابعه على تيك توك
-        <span dir="ltr" className="font-normal opacity-80">
-          @{AUTHOR.tiktok}
-        </span>
-        <ExternalLink className="size-3.5 opacity-70" />
-      </a>
+      <p className="mt-5 text-sm font-bold">تابعه على</p>
+      <div className="mt-2 flex flex-wrap justify-center gap-2">
+        {AUTHOR.links.map(({ label, handle, href, Icon }) => (
+          <a
+            key={href}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 items-center gap-2 rounded-lg bg-ink px-4 text-sm font-bold text-paper transition hover:bg-ink/90"
+          >
+            <Icon className="size-4" />
+            {label}
+            <span dir="ltr" className="font-normal opacity-80">
+              @{handle}
+            </span>
+            <ExternalLink className="size-3.5 opacity-70" />
+          </a>
+        ))}
+      </div>
     </aside>
   );
 }
