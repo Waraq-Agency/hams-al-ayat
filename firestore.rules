@@ -1,0 +1,69 @@
+rules_version = '2';
+
+// كتابان واسم واحد — قواعد الحماية. هذه القواعد هي ما يفرض شروط اللعبة،
+// لا كود الصفحة. انسخها كما هي إلى Firebase console → Firestore → Rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // The only admin, same as src/lib/results-owner.ts.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'khalidqalsubaie@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // Closes 19 Dec 2026, 11:00 PM Riyadh (20:00 UTC), same as src/lib/game-schedule.ts.
+    function isOpen() {
+      return request.time < timestamp.value(1797710400000);
+    }
+
+    function isOwnEntry() {
+      return request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
+    // One document per Saudi mobile number (9665XXXXXXXX): one attempt per number, ever.
+    match /participants/{phone} {
+      allow list: if isAdmin();
+      allow get: if isAdmin() || isOwnEntry();
+
+      // Register: only if the number was never used (an existing document makes
+      // this a refused update), before closing, with exactly these fields.
+      allow create: if isOpen()
+        && request.auth != null
+        && phone.matches('^9665[0-9]{8}$')
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'name_key', 'phone', 'picked', 'created_at'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.phone == phone
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.name_key is string
+        && request.resource.data.name_key.size() <= 40
+        && request.resource.data.picked == null
+        && request.resource.data.created_at == request.time;
+
+      allow update: if
+        // The player's single answer: same device, not answered yet, before closing.
+        (isOpen()
+          && isOwnEntry()
+          && resource.data.picked == null
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['picked', 'answered_at'])
+          && request.resource.data.picked in ['أ', 'ب', 'ج', 'د']
+          && request.resource.data.answered_at == request.time)
+        // The admin's draw: stamps drawn_at once.
+        || (isAdmin()
+          && resource.data.get('drawn_at', null) == null
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['drawn_at'])
+          && request.resource.data.drawn_at == request.time);
+
+      // "Edit details" before answering frees the number again.
+      allow delete: if isOpen() && isOwnEntry() && resource.data.picked == null;
+    }
+
+    // The correct answer: readable by the admin only, written from the console.
+    match /config/answer {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+  }
+}
