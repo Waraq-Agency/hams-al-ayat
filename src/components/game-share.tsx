@@ -9,8 +9,8 @@ export function GameShare() {
     try {
       if (navigator.share) {
         await navigator.share({
-          title: "كتابان واسم واحد — مسابقة",
-          text: "كتابان واسم واحد: احكم في القضية واربح ٥٠٠ ريال.",
+          title: "احكم في القضية واربح ٥٠٠ ريال",
+          text: "تحدّي الملكية الفكرية: احكم في القضية واربح ٥٠٠ ريال.",
           url,
         });
       } else {

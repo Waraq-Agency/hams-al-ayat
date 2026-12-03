@@ -1,4 +1,4 @@
-import { BookOpen, Scale, Trophy } from "lucide-react";
+import { BookOpen, Trophy } from "lucide-react";
 import landscape from "@/assets/hams-night-landscape.png";
 import { GAME_PRIZE, arabicNumber } from "@/lib/game-prize";
 
@@ -18,10 +18,7 @@ export function GameCover({ playing }: { playing: boolean }) {
           <span className="grid size-8 shrink-0 place-items-center border border-cover-accent/40 sm:size-9">
             <BookOpen className="size-4 text-cover-accent" />
           </span>{" "}
-          كتابان واسم واحد
-        </span>
-        <span className="flex shrink-0 items-center gap-1.5 text-[10px] text-cover-foreground/75 sm:text-[11px]">
-          <Scale className="size-3.5 shrink-0 sm:size-4" /> تحدّي الملكية الفكرية
+          تحدّي الملكية الفكرية
         </span>
       </div>
       <div
@@ -32,11 +29,6 @@ export function GameCover({ playing }: { playing: boolean }) {
         >
           احكم في القضية واربح ٥٠٠ ريال
         </h1>
-        <p
-          className={`mx-auto mt-1 max-w-md font-bold text-cover-accent ${playing ? "text-sm sm:text-base" : "text-base sm:text-xl"}`}
-        >
-          كتابان واسم واحد
-        </p>
       </div>
       <div
         className="border-y border-cover-accent/35 bg-prize text-prize-foreground"

@@ -424,9 +424,6 @@ function Index() {
                     الفكرة من كتاب سبقه، وكتابه باع أضعاف ما باعه الأول، واستعمل العنوان دون إذن
                     المؤلف الأول.
                   </p>
-                  <p className="border-t border-gold/30 pt-3 text-sm leading-7 text-ink-soft">
-                    أجب وفق نظام حقوق المؤلف في المملكة العربية السعودية.
-                  </p>
                 </div>
               </section>
 
@@ -437,7 +434,7 @@ function Index() {
                       ؟
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[11px] font-bold text-ink-soft">السؤال</p>
+                      <p className="text-[11px] font-bold text-ink-soft">القضية</p>
                       <p className="arabic-heading font-display text-xl font-bold sm:text-2xl">
                         فبماذا يُحكم للمؤلف الأول؟
                       </p>

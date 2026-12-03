@@ -2,10 +2,9 @@
  * When the competition closes. Browser-safe: the page shows it, and the server
  * functions refuse registration and answers after it.
  *
- * Set to the last day of the Riyadh International Book Fair 2026 (10–19 Dec),
- * 11:00 PM Riyadh time. To change it, edit this one value and rebuild.
+ * Set to 18 Dec 2026, 11:00 PM Riyadh time (the winner is drawn on the 18th). To change it, edit this one value and rebuild.
  */
-export const GAME_ENDS_AT = new Date("2026-12-19T23:00:00+03:00");
+export const GAME_ENDS_AT = new Date("2026-12-18T23:00:00+03:00");
 
 export function isGameClosed(now: Date = new Date()): boolean {
   return now.getTime() >= GAME_ENDS_AT.getTime();

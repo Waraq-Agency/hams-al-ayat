@@ -12,9 +12,9 @@ service cloud.firestore {
         && request.auth.token.email_verified == true;
     }
 
-    // Closes 19 Dec 2026, 11:00 PM Riyadh (20:00 UTC), same as src/lib/game-schedule.ts.
+    // Closes 18 Dec 2026, 11:00 PM Riyadh (20:00 UTC), same as src/lib/game-schedule.ts.
     function isOpen() {
-      return request.time < timestamp.value(1797710400000);
+      return request.time < timestamp.value(1797624000000);
     }
 
     function isOwnEntry() {

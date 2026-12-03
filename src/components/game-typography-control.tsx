@@ -91,7 +91,7 @@ export function GameTypographyControl() {
                       : "border-ink/15 bg-paper hover:bg-gold-soft/40"
                   }`}
                 >
-                  <span className="text-base leading-7 text-ink">كتابان واسم واحد</span>
+                  <span className="text-base leading-7 text-ink">احكم في القضية</span>
                   <span className="text-[11px] text-ink-soft">{option.label}</span>
                 </Button>
               );
