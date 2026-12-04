@@ -21,6 +21,8 @@ import {
 } from "lucide-react";
 import { GameShare } from "@/components/game-share";
 import { AuthorCard } from "@/components/author-card";
+import { WinnerBanner } from "@/components/winner-banner";
+import { readAnnouncement, type Announcement } from "@/lib/announcement";
 import { canConfirmAnswer, isAnswerKey, type AnswerKey } from "@/lib/game-attempt";
 import { GameCover } from "@/components/game-cover";
 import { GameTypographyControl } from "@/components/game-typography-control";
@@ -73,6 +75,10 @@ function Index() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [closed, setClosed] = useState(false);
+  const [winner, setWinner] = useState<Announcement | null>(null);
+  useEffect(() => {
+    void readAnnouncement().then(setWinner);
+  }, []);
   const questionRef = useRef<HTMLElement>(null);
   const resultRef = useRef<HTMLElement>(null);
   const user = useSessionUser();
@@ -624,6 +630,10 @@ function Index() {
               </p>
             </div>
           </section>
+        )}
+
+        {winner && (
+          <WinnerBanner winner={winner} mine={Boolean(saved?.ref && saved.ref === winner.ref)} />
         )}
 
         {(finished || closed) && <AuthorCard />}

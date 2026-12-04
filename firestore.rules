@@ -60,6 +60,19 @@ service cloud.firestore {
       allow delete: if isOpen() && isOwnEntry() && resource.data.picked == null;
     }
 
+    // The public winner announcement: shown on the site only after the admin publishes it.
+    match /public/announcement {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['name', 'ref', 'at'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.ref is string
+        && request.resource.data.ref.size() <= 20
+        && request.resource.data.at == request.time;
+      allow delete: if isAdmin();
+    }
+
     // The correct answer: readable by the admin only, written from the console.
     match /config/answer {
       allow read: if isAdmin();

@@ -5,6 +5,13 @@ import { Phone, Crown, Shuffle, LoaderCircle, Trophy, X as XIcon, Users } from "
 import { signOut as firebaseSignOut } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { resultsQueryOptions, drawWinner, type ResultRow } from "@/lib/results";
+import {
+  clearAnnouncement,
+  publicName,
+  publishAnnouncement,
+  readAnnouncement,
+  type Announcement,
+} from "@/lib/announcement";
 import { formatPhone } from "@/lib/participant-phone";
 import { GAME_PRIZE, arabicNumber } from "@/lib/game-prize";
 
@@ -232,6 +239,37 @@ function DrawCard({ rows, candidates }: { rows: ResultRow[]; candidates: ResultR
   const [error, setError] = useState<string | null>(null);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearInterval(timer.current), []);
+  const [announced, setAnnounced] = useState<Announcement | null>(null);
+  const [announcing, setAnnouncing] = useState(false);
+  useEffect(() => {
+    void readAnnouncement().then(setAnnounced);
+  }, []);
+
+  const announce = async (winner: ResultRow) => {
+    setError(null);
+    setAnnouncing(true);
+    try {
+      await publishAnnouncement(winner);
+      setAnnounced({ name: publicName(winner.name), ref: winner.ref });
+    } catch {
+      setError("تعذّر نشر الإعلان، حاول مرة أخرى.");
+    } finally {
+      setAnnouncing(false);
+    }
+  };
+
+  const unannounce = async () => {
+    setError(null);
+    setAnnouncing(true);
+    try {
+      await clearAnnouncement();
+      setAnnounced(null);
+    } catch {
+      setError("تعذّر إلغاء الإعلان، حاول مرة أخرى.");
+    } finally {
+      setAnnouncing(false);
+    }
+  };
 
   const drawn = rows.filter((r) => r.drawn_at).sort((a, b) => (a.drawn_at! < b.drawn_at! ? 1 : -1));
   const current = drawn[0];
@@ -241,6 +279,17 @@ function DrawCard({ rows, candidates }: { rows: ResultRow[]; candidates: ResultR
     setConfirmRedraw(false);
     setError(null);
     setBusy(true);
+    // A new draw replaces the winner: take down any published announcement first.
+    if (announced) {
+      try {
+        await clearAnnouncement();
+        setAnnounced(null);
+      } catch {
+        setError("تعذّر إلغاء الإعلان السابق، فلم يُجرَ السحب.");
+        setBusy(false);
+        return;
+      }
+    }
     if (!reducedMotion() && candidates.length > 1) {
       let i = 0;
       timer.current = window.setInterval(() => {
@@ -304,6 +353,38 @@ function DrawCard({ rows, candidates }: { rows: ResultRow[]; candidates: ResultR
                 <CallLink phone={current.phone} />
               </div>
             )}
+            <div className="mx-auto mt-4 max-w-sm rounded-lg border border-ink/10 bg-paper-deep px-4 py-3 text-sm">
+              {announced?.ref === current.ref ? (
+                <>
+                  <p className="font-bold text-correct">
+                    معلن في الموقع: {announced.name} · <span dir="ltr">{announced.ref}</span>
+                  </p>
+                  <button
+                    type="button"
+                    disabled={announcing}
+                    onClick={() => void unannounce()}
+                    className="mt-2 rounded-lg border border-ink/20 bg-card px-4 py-2 text-xs font-bold disabled:opacity-50"
+                  >
+                    إلغاء الإعلان
+                  </button>
+                </>
+              ) : (
+                <>
+                  <p className="leading-6 text-ink-soft">
+                    الفائز لا يظهر للناس حتى تعلنه. يظهر الاسم الأول فقط ({publicName(current.name)}
+                    ) ورقم المشاركة.
+                  </p>
+                  <button
+                    type="button"
+                    disabled={announcing}
+                    onClick={() => void announce(current)}
+                    className="mt-2 rounded-lg bg-prize px-4 py-2 text-xs font-bold text-prize-foreground disabled:opacity-50"
+                  >
+                    إعلان الفائز في الموقع
+                  </button>
+                </>
+              )}
+            </div>
           </div>
         ) : (
           <p className="text-sm leading-7 text-ink-soft">
@@ -340,6 +421,7 @@ function DrawCard({ rows, candidates }: { rows: ResultRow[]; candidates: ResultR
             <p className="leading-7">
               سيُسحب فائز جديد بدل <strong>{current?.name}</strong>، ويبقى السحب السابق مسجَّلًا.
               استخدمه فقط إن تعذّر التواصل مع الفائز.
+              {announced && " وسيُلغى الإعلان المنشور في الموقع."}
             </p>
             <div className="mt-3 flex justify-center gap-2">
               <button
