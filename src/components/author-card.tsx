@@ -1,4 +1,4 @@
-import { BookOpen, Camera, ExternalLink, Music2 } from "lucide-react";
+import { AtSign, BookOpen, Camera, ExternalLink, Music2 } from "lucide-react";
 
 const AUTHOR = {
   name: "خالد السبيعي",
@@ -11,6 +11,7 @@ const AUTHOR = {
       Icon: Music2,
     },
     { label: "إنستغرام", handle: "x21so", href: "https://www.instagram.com/x21so/", Icon: Camera },
+    { label: "إكس", handle: "khalidsu0", href: "https://x.com/khalidsu0", Icon: AtSign },
   ],
 };
 
