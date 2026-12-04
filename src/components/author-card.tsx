@@ -2,7 +2,7 @@ import { BookOpen, Camera, ExternalLink, Music2 } from "lucide-react";
 
 const AUTHOR = {
   name: "خالد السبيعي",
-  novels: ["همس الآيات", "قيد التحقيق"],
+  novels: ["همس الآيات", "قيد التحقيق", "أرى من أنبوب"],
   links: [
     {
       label: "تيك توك",
@@ -25,7 +25,7 @@ export function AuthorCard() {
       <h2 className="arabic-heading mt-1 font-display text-xl font-bold sm:text-2xl">
         الكاتب {AUTHOR.name}
       </h2>
-      <p className="mt-1 text-sm text-ink-soft">كاتب روايتي</p>
+      <p className="mt-1 text-sm text-ink-soft">محامٍ وكاتب روائي، من رواياته</p>
       <ul className="mt-3 flex flex-wrap justify-center gap-2">
         {AUTHOR.novels.map((title) => (
           <li
