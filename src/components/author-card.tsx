@@ -5,6 +5,7 @@ import coverQayd from "@/assets/author/cover-qayd.jpg";
 import coverAnbob from "@/assets/author/cover-anbob.jpg";
 import tiktok from "@/assets/author/tiktok.png";
 import instagram from "@/assets/author/instagram.png";
+import snapchat from "@/assets/author/snapchat.png";
 
 const NOVELS = [
   { title: "همس الآيات", cover: coverHams },
@@ -24,7 +25,7 @@ const LINKS = [
     label: "سناب شات",
     handle: "Kh_subaie1",
     href: "https://www.snapchat.com/add/Kh_subaie1",
-    icon: null,
+    icon: snapchat,
   },
 ];
 
@@ -76,11 +77,7 @@ export function AuthorCard() {
             aria-label={`${l.label}: @${l.handle}`}
             className="inline-flex h-11 items-center gap-2 rounded-lg border border-[#e3c983]/40 px-4 text-sm font-bold text-[#fbf7ec] transition hover:border-[#e3c983] hover:bg-white/5"
           >
-            {l.icon ? (
-              <img src={l.icon} alt="" aria-hidden="true" className="size-[18px]" />
-            ) : (
-              <span className="text-xs font-bold text-[#e3c983]">سناب</span>
-            )}
+            <img src={l.icon} alt="" aria-hidden="true" className="size-[18px]" />
             <span dir="ltr" className="font-medium">
               @{l.handle}
             </span>
