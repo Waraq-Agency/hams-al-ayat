@@ -18,7 +18,7 @@ export function GameCover({ playing }: { playing: boolean }) {
           <span className="grid size-8 shrink-0 place-items-center border border-cover-accent/40 sm:size-9">
             <BookOpen className="size-4 text-cover-accent" />
           </span>{" "}
-          تحدّي الملكية الفكرية
+          لقرّائي الأعزاء.. هل أنتم مستعدون للتحدي؟
         </span>
       </div>
       <div
