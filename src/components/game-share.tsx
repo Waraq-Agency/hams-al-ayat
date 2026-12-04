@@ -10,7 +10,7 @@ export function GameShare() {
       if (navigator.share) {
         await navigator.share({
           title: "احكم في القضية واربح ٥٠٠ ريال",
-          text: "تحدّي الملكية الفكرية: احكم في القضية واربح ٥٠٠ ريال.",
+          text: "لقرّائي الأعزاء.. هل أنتم مستعدون للتحدي؟ احكم في القضية واربح ٥٠٠ ريال.",
           url,
         });
       } else {
